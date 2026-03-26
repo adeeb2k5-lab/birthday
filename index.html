@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BIRTHDAYY WEBSITE</title>
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Courier New', monospace;
+    background: black;
+    color: #39ff14;
+    text-align: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* 🐱 BIG SIDE CATS */
+.side-cat {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 360px; /* 3x bigger */
+    z-index: 1;
+}
+
+.left-cat { left: -80px; }
+.right-cat { right: -80px; }
+
+/* Loading screen */
+#loadingScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: #39ff14;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.loading-active {
+    overflow: hidden;
+}
+
+.loading-bar {
+    width: 200px;
+    height: 10px;
+    border: 2px solid #ff69b4;
+    margin-top: 20px;
+}
+
+.loading-fill {
+    height: 100%;
+    width: 0%;
+    background: #ff69b4;
+}
+
+/* Glow background */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,105,180,0.15), transparent 70%);
+    z-index: -1;
+}
+
+/* Container */
+.container {
+    margin-top: 100px;
+}
+
+/* Input */
+input {
+    padding: 10px;
+    border: 2px solid #ff69b4;
+    background: black;
+    color: #39ff14;
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    border: 2px solid #39ff14;
+    background: black;
+    color: #ff69b4;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff69b4;
+    color: black;
+    transform: scale(1.1);
+}
+
+/* Main page */
+#mainPage {
+    display: none;
+    padding: 20px;
+    animation: fadeIn 1.5s ease-in;
+    min-height: 100vh;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Title */
+h1 {
+    color: #ff69b4;
+    text-shadow: 0 0 10px #39ff14, 0 0 20px #ff69b4;
+}
+
+/* Main image */
+img.main-img {
+    width: 250px;
+    border: 4px solid #ff69b4;
+    box-shadow: 0 0 20px #39ff14;
+    margin-top: 20px;
+    max-width: 90%;
+}
+
+/* Message */
+.message {
+    margin-top: 20px;
+    line-height: 1.6;
+    padding: 0 10px;
+}
+
+/* Floating photo */
+.photo {
+    position: fixed;
+    width: 96px;
+    pointer-events: none;
+    animation: floatPhoto 4s linear forwards;
+    border-radius: 10px;
+}
+
+@keyframes floatPhoto {
+    from {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-220px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ✨ Stars */
+.star {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 10px;
+    animation: fallStar linear forwards;
+}
+
+@keyframes fallStar {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body class="loading-active">
+
+<!-- 🐱 BIG SIDE CATS -->
+<img src="cat.gif" class="side-cat left-cat">
+<img src="cat.gif" class="side-cat right-cat">
+
+<!-- 🎮 LOADING SCREEN -->
+<div id="loadingScreen">
+    <h2>have some patience😒</h2>
+    <div class="loading-bar">
+        <div class="loading-fill" id="loadingFill"></div>
+    </div>
+</div>
+
+<!-- 🔐 LOCK SCREEN -->
+<div class="container" id="lockScreen" style="display:none;">
+    <h2>🎮 Enter Secret Code</h2>
+    <p>(Hint: Your special date 🙄🙄)</p>
+    
+    <input type="password" id="codeInput">
+    <br><br>
+    <button onclick="checkCode()">Unlockedd</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- 💖 MAIN PAGE -->
+<div id="mainPage">
+
+    <h1>Happy 21st Birthday PRISSHAAAAA!!😁😘</h1>
+
+    <img src="PRISHA.jpg" class="main-img">
+
+    <div class="message">
+        HIII WEBSITE ADEEB HERE, IM SORRY I CAN’T BE THERE FOR A LONG WHILE 💔<br><br>
+        BUT I DO HOPE THIS MAKES IT A LITTLE MORE WORTH IT!! 💖<br><br>
+        
+        HAPPY BIRTHDAY IM SO HAPPPY AND PROUD OF YOU 😁<br><br>
+        
+        YOU’RE SO NICE AND LOVELY AND I LOVE YOU SOOO MUCHH!!!!☹️☹️<br><br>
+        
+        I WISH TO BE ABLE TO BE BETTER FOR YOU AND MAKE YOU AS HAPPY AS POSSIBLE!<br><br>
+        
+        I CHERISH YOU SO MUCH AND I HOPE YOUR BIRTHDAY IS AMAZING 😜💃🍹
+        ps click around the page more hehe<br><br>
+        
+        for my sweet adorable girlfriend, happy birthday ❤️
+    </div>
+
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Loading animation
+let width = 0;
+let interval = setInterval(() => {
+    width++;
+    document.getElementById("loadingFill").style.width = width + "%";
+    if(width >= 100){
+        clearInterval(interval);
+        document.getElementById("loadingScreen").style.display = "none";
+        document.getElementById("lockScreen").style.display = "block";
+        document.body.classList.remove("loading-active");
+    }
+}, 30);
+
+// Code check + music
+function checkCode() {
+    let code = document.getElementById("codeInput").value;
+    if(code === "3003") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+        document.getElementById("bgMusic").play();
+    } else {
+        document.getElementById("error").innerText = "Wrong code 😢";
+    }
+}
+
+// 📸 8 photos
+const photos = [
+    "pic1.jpg","pic2.jpg","pic3.jpg","pic4.jpg",
+    "pic5.jpg","pic6.jpg","pic7.jpg","pic8.jpg"
+];
+
+// Click → random photo
+document.addEventListener("click", function(e) {
+    let photo = document.createElement("img");
+    let random = photos[Math.floor(Math.random() * photos.length)];
+    photo.src = random;
+    photo.className = "photo";
+
+    photo.style.left = (e.clientX - 48) + "px";
+    photo.style.top = (e.clientY - 48) + "px";
+
+    document.body.appendChild(photo);
+    setTimeout(() => photo.remove(), 4000);
+});
+
+// ✨ subtle stars
+function createStar() {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.innerHTML = "★";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 6000);
+}
+
+setInterval(createStar, 800);
+</script>
+
+</body>
+</html>
